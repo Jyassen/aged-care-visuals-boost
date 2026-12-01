@@ -18,6 +18,11 @@ export type FunnelDeadline = {
   endsAt?: string;
 };
 
+export type HeadlineVariant = {
+  headline: string;
+  headlineAccent: string;
+};
+
 /** Annual Enrollment 2026 ends 11:59:59 PM Eastern on December 7. */
 export const AEP_2026_END = "2026-12-08T04:59:59.000Z";
 
@@ -30,6 +35,12 @@ export type FunnelConfig = {
   seoDescription: string;
   headline: string;
   headlineAccent: string;
+  /**
+   * Optional hero headlines picked by the `h` link parameter, so an ad can land
+   * on a headline that matches its video (for example /trusted-advisor?h=providers).
+   * Only these keys are used. A missing or unknown value keeps the default headline.
+   */
+  headlineVariants?: Record<string, HeadlineVariant>;
   subhead: string;
   highlights: HighlightLine[];
   deadline: FunnelDeadline;
@@ -154,6 +165,14 @@ export const FUNNELS: FunnelConfig[] = [
       "A commercial sounds certain. A friend likes their plan. Book a free review with a licensed New York and New Jersey broker who starts with your doctors, prescriptions, and costs.",
     headline: "Whose Medicare advice",
     headlineAccent: "is actually about you?",
+    // Final-week AEP video ads (Dec 2026). One key per video.
+    headlineVariants: {
+      providers: { headline: "Are your doctors", headlineAccent: "covered in 2027?" },
+      drugs: { headline: "Your drug costs could", headlineAccent: "change in January." },
+      costs: { headline: "Are you comfortable with your", headlineAccent: "Medicare costs for 2027?" },
+      "plan-ending": { headline: "Your plan is ending.", headlineAccent: "Still deciding?" },
+      options: { headline: "Which option is", headlineAccent: "right for you?" },
+    },
     subhead:
       "A commercial sounds certain. A friend likes their plan. Someone else says something different. A useful review starts with your doctors, your prescriptions, and what you need the coverage to do — and with a clear explanation of which plans we can actually offer.",
     highlights: [
@@ -329,6 +348,19 @@ export const FUNNELS: FunnelConfig[] = [
 
 export function funnelBySlug(slug: string) {
   return FUNNELS.find((funnel) => funnel.slug === slug);
+}
+
+/**
+ * The hero headline for this visit. Reads only the `h` parameter and only
+ * accepts a key listed in `headlineVariants`; the visitor's text is never shown.
+ * Other parameters (utm_*, fbclid) are left alone.
+ */
+export function headlineFor(funnel: FunnelConfig, search: string): HeadlineVariant {
+  const key = new URLSearchParams(search).get("h")?.trim().toLowerCase();
+  const variants = funnel.headlineVariants;
+  const match =
+    key && variants && Object.prototype.hasOwnProperty.call(variants, key) ? variants[key] : undefined;
+  return match ?? { headline: funnel.headline, headlineAccent: funnel.headlineAccent };
 }
 
 export function precallPath(id: PrecallId) {
