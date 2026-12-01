@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import SEO from "@/components/SEO";
 import WistiaPlayer from "@/components/funnels/WistiaPlayer";
 import GhlCalendar from "@/components/funnels/GhlCalendar";
@@ -10,6 +10,7 @@ import {
   HOW_STEPS,
   PROOF,
   REVIEW_CHECKS,
+  headlineFor,
   type FunnelConfig,
 } from "@/funnels/config";
 
@@ -19,6 +20,8 @@ type VslFunnelPageProps = {
 
 export default function VslFunnelPage({ config }: VslFunnelPageProps) {
   const deadline = useDeadlineState(config.deadline);
+  const { search } = useLocation();
+  const hero = headlineFor(config, search);
 
   return (
     <div id="top" className="min-h-screen bg-slate-50 text-gray-900 pb-24 sm:pb-0">
@@ -39,8 +42,8 @@ export default function VslFunnelPage({ config }: VslFunnelPageProps) {
         <section className="bg-white border-b border-slate-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 leading-tight">
-              {config.headline}{" "}
-              <span className="text-blue-700">{config.headlineAccent}</span>
+              {hero.headline}{" "}
+              <span className="text-blue-700">{hero.headlineAccent}</span>
             </h1>
             <div className="mt-6" id="vsl">
               {config.wistiaId ? (
