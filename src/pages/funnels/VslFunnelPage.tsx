@@ -43,7 +43,7 @@ export default function VslFunnelPage({ config }: VslFunnelPageProps) {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 leading-tight">
               {hero.headline}{" "}
-              <span className="text-blue-700">{hero.headlineAccent}</span>
+              <span className={hero.stacked ? "block text-blue-700" : "text-blue-700"}>{hero.headlineAccent}</span>
             </h1>
             <div className="mt-6" id="vsl">
               {config.wistiaId ? (

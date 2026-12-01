@@ -21,6 +21,8 @@ export type FunnelDeadline = {
 export type HeadlineVariant = {
   headline: string;
   headlineAccent: string;
+  /** Put the blue accent on its own line, so the break never lands mid-phrase. */
+  stacked?: boolean;
 };
 
 /** Annual Enrollment 2026 ends 11:59:59 PM Eastern on December 7. */
@@ -168,7 +170,11 @@ export const FUNNELS: FunnelConfig[] = [
     // Final-week AEP video ads (Dec 2026). One key per video.
     headlineVariants: {
       providers: { headline: "Are your doctors", headlineAccent: "covered in 2027?" },
-      drugs: { headline: "Your drug costs could", headlineAccent: "change in January." },
+      drugs: {
+        headline: "Same prescriptions. New year.",
+        headlineAccent: "Do you know what they’ll cost in January?",
+        stacked: true,
+      },
       costs: { headline: "Are you comfortable with your", headlineAccent: "Medicare costs for 2027?" },
       "plan-ending": { headline: "Your plan is ending.", headlineAccent: "Still deciding?" },
       options: { headline: "Which option is", headlineAccent: "right for you?" },
